@@ -224,7 +224,29 @@ Están revisadas a 23-12-2026 y la normativa cambia. Cada skill de sector termin
 
 **¿No usa la skill?** Comprueba que está activada y pídeselo por su nombre: «usa packaging-crear».
 
-**¿Puedo editar el PDF en Illustrator?** Está preparado para ello: texto vivo, tintas planas y capas. Instala antes las fuentes. Para cambios de texto o medida es más rápido pedírselo a Claude, que lo genera de nuevo.
+**¿Puedo editar el PDF en Illustrator?** Está preparado para ello: texto vivo, tintas planas y capas. Instala antes las fuentes. Ten en cuenta que los textos se abren línea a línea; la solución está en la siguiente pregunta. Para cambios de texto o medida es más rápido pedírselo a Claude, que lo genera de nuevo.
+
+**¿Por qué los textos se abren línea a línea en Illustrator?** Es una limitación de los PDF que genera Claude: el formato guarda cada línea en su posición, no el párrafo entero. El texto sigue vivo, pero Illustrator crea un cuadro por línea. Con los SVG pasa lo mismo.
+
+Se arregla conectando Claude Code al MCP de Illustrator, para que Claude trabaje dentro del documento abierto:
+
+1. Instala Illustrator (Beta) desde Creative Cloud y Claude Code, los dos en el mismo ordenador.
+2. En Illustrator (Beta), abre **MCP & Tools** en la barra superior. También está en Edición > Preferencias (Windows) o Illustrator > Ajustes (Mac). Si aparece la casilla para activar el servidor MCP, márcala.
+3. Junto a Claude Code, copia el comando. Lleva tu clave personal: no la compartas.
+4. Pégalo en la terminal y pulsa Intro. Solo se hace una vez.
+5. Abre Claude Code en la terminal, con `claude`, o en la app Claude Desktop, en la pestaña Code con una sesión local. Las dos usan la misma configuración.
+6. Con el PDF abierto en Illustrator, pídeselo:
+
+```
+En el documento que tengo abierto en Illustrator, los textos están partidos
+línea a línea. Agrúpalos: un cuadro de texto de área por párrafo, con las
+líneas unidas y sin saltos forzados. Mantén la posición, el ancho, la fuente,
+el cuerpo, el interlineado y el color. No cambies ni una palabra y no toques
+el troquel, los códigos ni los símbolos. Trabaja sobre una copia y, al
+terminar, dime si algún texto no cabe en su cuadro.
+```
+
+Compara el resultado con el PDF original antes de imprimir. Tienes los pasos oficiales en la [ayuda de Adobe](https://helpx.adobe.com/illustrator/desktop/connect-with-other-apps-and-tools/connect-illustrator-to-ai-tools.html). Si no quieres usar la beta, hay un [MCP de código abierto](https://github.com/ie3jp/illustrator-mcp-server) para Illustrator 2024 o posterior; no es de Adobe.
 
 **¿Por qué sale «BORRADOR»?** Porque falta un símbolo, un EAN o un dato. Claude te da la lista.
 
