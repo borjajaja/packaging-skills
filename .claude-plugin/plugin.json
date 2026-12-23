@@ -1,0 +1,11 @@
+{
+  "name": "packaging-skills",
+  "version": "1.0.0",
+  "description": "Skills para diseñar y auditar packaging por sector: electrónica, alimentación, bebidas, cosmética, juguetes, textil, químicos, salud, mascotas y otros. Normativa UE, ES, IT, FR, PT y DE.",
+  "license": "MIT",
+  "author": {
+    "name": "Borja Esteve"
+  },
+  "homepage": "https://borjajaja.github.io/packaging-skills/",
+  "repository": "https://github.com/borjajaja/packaging-skills"
+}

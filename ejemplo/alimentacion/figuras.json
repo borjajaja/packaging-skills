@@ -1,0 +1,73 @@
+{
+ "figuras": [
+  {
+   "salida": "resultado.jpg",
+   "archivo": "arte-ejemplo.pdf",
+   "ancho_px": 1900,
+   "letra": 30,
+   "marcas": [
+    {
+     "n": "1",
+     "caja": [
+      126.2,
+      11.6,
+      146.5,
+      14.8
+     ],
+     "sev": "critico",
+     "pos": "bl",
+     "texto": "alérgeno sin destacar"
+    },
+    {
+     "n": "2",
+     "caja": [
+      98,
+      32.2,
+      136,
+      37.6
+     ],
+     "sev": "critico",
+     "pos": "bl",
+     "texto": "x de 0,8 mm: mínimo 1,2"
+    },
+    {
+     "n": "3",
+     "caja": [
+      98,
+      49.6,
+      117,
+      52.8
+     ],
+     "sev": "critico",
+     "pos": "r",
+     "texto": "va junto al nombre"
+    },
+    {
+     "n": "4",
+     "caja": [
+      98,
+      65.5,
+      172,
+      72
+     ],
+     "sev": "critico",
+     "pos": "bl",
+     "falta": true,
+     "texto": "falta la tabla nutricional"
+    },
+    {
+     "n": "5",
+     "caja": [
+      10,
+      46.8,
+      67.5,
+      51
+     ],
+     "sev": "importante",
+     "pos": "bl",
+     "texto": "claim de salud no autorizado"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{"figuras": [{
+  "salida": "resultado.jpg", "archivo": "arte-ejemplo.pdf", "ancho_px": 1800, "letra": 34,
+  "marcas": [
+    {"n": "1", "caja": [10, 57.5, 48.5, 64.8], "sev": "critico", "pos": "r", "texto": "sin dirección postal"},
+    {"n": "2", "caja": [60, 75, 67, 82], "sev": "critico", "pos": "r", "texto": "7 mm: mínimo 15"},
+    {"n": "3", "caja": [10, 41, 87, 45], "sev": "importante", "pos": "r", "texto": "claim prohibido"},
+    {"n": "4", "caja": [10, 78.8, 28.5, 80.4], "sev": "importante", "pos": "bl", "texto": "RACCOLTA, a 6 pt"},
+    {"n": "5", "caja": [125, 48, 167, 56], "sev": "importante", "pos": "t", "falta": true, "texto": "falta el lote"},
+    {"n": "M1", "caja": [34.7, 35, 54, 39], "sev": "mejora", "pos": "tl", "texto": "1,5 m"}
+  ]}]}

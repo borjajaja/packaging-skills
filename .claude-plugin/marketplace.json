@@ -1,0 +1,11 @@
+{
+  "name": "packaging",
+  "owner": { "name": "Borja Esteve" },
+  "plugins": [
+    {
+      "name": "packaging-skills",
+      "source": "./",
+      "description": "Diseñar y auditar packaging por sector, con normativa de la UE, ES, IT, FR, PT y DE."
+    }
+  ]
+}

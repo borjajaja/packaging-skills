@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# Datos internos: no subir artes ni informes de clientes
+*.ai
+*.docx
+*.skill
+privado/
