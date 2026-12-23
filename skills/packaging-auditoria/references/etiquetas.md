@@ -7,8 +7,8 @@ Este archivo cubre qué lleva cada tipo de etiqueta y las especificaciones de lo
 
 | Tipo | Contenido mínimo | Código |
 |---|---|---|
-| **Producto** (rating label, pegatina en el producto) | Marca y P/N interno (nunca el modelo del fabricante, ver `empresa.md`); lote o nº de serie; fabricante o importador UE (normativa §1, filas 1–3); país de origen; y lo que pida la skill del sector (en electrónica: valores eléctricos, CE, RAEE y pilas). | EAN-13 opcional; QR de batería desde el 18-2-2027 |
-| **Envase de venta** | Normativa §1 y §2 completas | EAN-13 obligatorio para retail |
+| **Producto** (rating label, pegatina en el producto) | Marca y P/N interno (nunca el modelo del fabricante, ver `empresa.md`); lote o nº de serie; fabricante o importador UE (normativa §1, filas 1–3); país de origen; y lo que pida la skill del sector (en electrónica: valores eléctricos, CE, RAEE y pilas). | EAN-13 opcional; QR si lleva batería, desde el 18-2-2027 |
+| **Envase de venta** | Normativa §1 y §2 completas | EAN-13: no lo exige la ley, pero sí las tiendas |
 | **Caja máster / bulto** | Referencia, cantidad, EAN de la unidad, peso, dimensiones, lote y origen | GS1-128 con (02) GTIN de la unidad + (37) cantidad, o (01) GTIN-14 de la caja |
 | **Envío (palé o bulto logístico, GS1)** | Remitente, destinatario, referencia de pedido y SSCC | GS1-128 con (00) SSCC, siempre en la parte inferior de la etiqueta |
 

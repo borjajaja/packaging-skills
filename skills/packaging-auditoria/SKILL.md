@@ -17,7 +17,9 @@ Según la acción, se ejecutan estos pasos:
 | Analizar | 1 → 2 |
 | Auditar | 1 → 2 → 3 → 6 (con las figuras de 7) |
 | Corregir | 1 → 2 → 3 → 4 → 6 (con las figuras de 7) |
-| Crear o generar | 1 → 5 (y 2 sobre lo generado) |
+| Crear un envase | Skill `packaging-crear` |
+| Crear un manual u otro documento | Skill `packaging-documentos` |
+| Generar piezas sueltas (etiquetas, códigos) | 1 → 5 (y 2 sobre lo generado) |
 
 Antes de nada se lee siempre `references/empresa.md`: tiene los datos y reglas fijas de la empresa. Si sigue siendo la plantilla (contiene `[RELLENAR]`), se piden al usuario la razón social, la dirección postal y el email que deben aparecer en el envase, y se sigue con esos datos. Nunca se inventan.
 
@@ -90,8 +92,9 @@ El archivo original no se modifica nunca. Se entrega:
 ## 5. Creación y generación
 - **Etiquetas en lote** desde CSV o Excel: `etiquetas_lote.py plantilla.json datos.csv -o salida.pdf [--por-archivo CAMPO]`. El formato de la plantilla está en la cabecera del script. Después: `codigos.py verificar` y `preflight.py` sobre el resultado.
 - **Códigos sueltos:** `codigos.py ean13 | gs1128 | qr | control`.
-- **Manuales:** el texto se hace en un Doc. Si piden un archivo Word, igual que el informe (§6). Contenido según `references/manuales.md`.
-- **Envases nuevos:** se parte de la identidad de marca (§0). Se generan los bloques (texto legal por idioma, símbolos con su medida, códigos, guías). La maqueta final se hace en Illustrator.
+- **Envases completos desde cero:** skill `packaging-crear` (troquel, diseño, arte final y 3D).
+- **Manuales, prospectos, garantías y declaraciones:** skill `packaging-documentos`.
+- Si no están instaladas, se dice, y se entregan los bloques sueltos: textos legales por idioma, símbolos con su medida, códigos y guías.
 
 Todo se guarda en la carpeta del usuario, editable en Illustrator.
 

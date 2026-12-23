@@ -4,10 +4,11 @@
 
 **[Ver la página](https://borjajaja.github.io/packaging-skills/)** con un ejemplo interactivo y todas las descargas.
 
-Para diseñadores de packaging de cualquier sector. Sirven para dos cosas:
+Para diseñadores de packaging de cualquier sector. Sirven para tres cosas:
 
 - **Auditar los packagings que ya tienes.** Le das el arte final y devuelve un informe en Word con cada error **señalado sobre el diseño**, numerado y con su corrección.
-- **Preparar packagings nuevos de tu empresa**, con tus datos legales, tu manual de marca y tus cajas anteriores como modelo.
+- **Crear packagings nuevos desde cero:** troquel, diseño, textos legales, símbolos, códigos, PDF para imprenta y vista en 3D. Con tus datos, tu manual de marca y tus cajas anteriores como modelo.
+- **Hacer lo que va dentro:** manual, información de seguridad, prospecto, garantía y declaraciones, según el tipo de producto y en varios idiomas.
 
 ![Etiqueta de miel inventada con los errores señalados](ejemplo/alimentacion/resultado.jpg)
 
@@ -15,11 +16,13 @@ Para diseñadores de packaging de cualquier sector. Sirven para dos cosas:
 
 ## Las skills
 
-Hay una skill base y una por sector. **La base hace falta siempre.** De las demás, instala las que uses.
+Hay una skill base, dos para crear y una por sector. **La base hace falta siempre.** De las demás, instala las que uses.
 
 | Skill | Para |
 |---|---|
 | **`packaging-auditoria`** (base) | Método, medidas en mm, códigos de barras, preimpresión, reciclaje por país, claims e informe |
+| **`packaging-crear`** | Generar el envase entero desde cero, hasta el PDF de imprenta |
+| **`packaging-documentos`** | Manuales, seguridad, prospectos, garantías y declaraciones |
 | `packaging-electronica` | Aparatos, cargadores, audio, lámparas |
 | `packaging-alimentacion` | Alimentos, complementos y envases en contacto con comida |
 | `packaging-bebidas` | Vino, cerveza, licores, refrescos, agua |
@@ -38,7 +41,7 @@ Cubren la normativa de la UE, España, Italia, Francia, Portugal y Alemania.
 ## Instalación
 
 **Claude (web o escritorio)**
-1. Descarga de [`descargas/`](descargas) el ZIP de `packaging-auditoria` y los de tus sectores.
+1. Descarga de [`descargas/`](descargas) los ZIP de `packaging-auditoria`, `packaging-crear`, `packaging-documentos` y tus sectores.
 2. Sube cada ZIP desde el apartado de skills de tu cuenta. Los pasos actuales están en la [ayuda de Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Hace falta tener activada la ejecución de código.
 
 **Claude Code** (instala todas)
@@ -95,7 +98,27 @@ normativa, corrígelo y dime qué has cambiado y por qué.
 **Preparar uno nuevo**
 > Prepara el packaging de una crema de manos de 50 ml siguiendo nuestro manual de marca y la caja de la crema facial. Se vende en España y Francia.
 
-Para auditar, dale el **PDF a escala 1:1** o un `.ai` guardado con compatibilidad PDF. Con una imagen suelta, las medidas no son fiables. En los diseños nuevos entrega los textos legales, los símbolos con su medida, los códigos y las guías, editables en Illustrator. El arte final lo cierras tú.
+Para auditar, dale el **PDF a escala 1:1** o un `.ai` guardado con compatibilidad PDF. Con una imagen suelta, las medidas no son fiables.
+
+**Hacer solo el manual**
+> Haz el manual de este hervidor en español y portugués, en A6. Te paso los datos técnicos.
+
+## Crear desde cero
+
+![Caja de hervidor inventada, montada en 3D](ejemplo/crear/resultado/3d.jpg)
+
+Este ejemplo está hecho entero con las skills. Mira el [PDF de la caja](ejemplo/crear/resultado/EJ-HV17-caja.pdf), el [manual](ejemplo/crear/resultado/EJ-HV17-manual.pdf) y los [archivos de partida](ejemplo/crear).
+
+**Qué hace**
+- **10 estructuras** a tu medida: estuche, caja de envío, tapa y fondo, faja, bote, etiqueta, etiqueta redonda, colgante, blíster y bolsa. También maqueta sobre el troquel de tu impresor.
+- **PDF a escala 1:1** en CMYK y tintas planas, con texto vivo, sangrado y capas de arte, troquel y guías. Se abre en Illustrator.
+- **Avisa de los fallos:** texto que no cabe, que pisa a otro o que sale del margen, letra y símbolos por debajo del mínimo, código de barras incorrecto, imágenes con poca resolución.
+- **Decide qué documentos lleva cada producto** y cuáles no van en la caja, como la ficha de datos de seguridad.
+
+**Qué no hace**
+- No inventa datos técnicos, ensayos, certificados ni códigos EAN. Lo que falta queda como `[RELLENAR]` y el PDF sale marcado como borrador.
+- No redibuja símbolos oficiales, salvo el CE. Los demás los pones tú en la carpeta `simbolos/`; dice de dónde sale cada uno.
+- No sustituye al fabricante del envase: el troquel es de partida y hace falta una prueba en blanco.
 
 ## Hasta dónde llegan
 Son una herramienta de revisión, **no asesoramiento jurídico**. Cada dato lleva su nivel de comprobación:
@@ -115,8 +138,13 @@ python3 medir.py ARTE.pdf --png mapa.png
 python3 altura_x.py ARTE.pdf --min 1.2
 python3 codigos.py verificar ARTE.pdf
 python3 senalar.py figuras.json -o salida
+
+cd ../../packaging-crear/scripts
+python3 maquetar.py ../../../ejemplo/crear/packaging.json -o salida
+python3 vista3d.py salida/EJ-HV17-caja.pdf -o salida/3d.png
+python3 ../../packaging-documentos/scripts/manual.py ../../../ejemplo/crear/manual.json -o salida
 ```
-En [`ejemplo/`](ejemplo) hay dos artes con su `figuras.json` para probarlos.
+En [`ejemplo/`](ejemplo) hay dos artes con errores y una caja con su manual para probarlos.
 
 ## Contribuir
 - **Un error en la normativa:** abre un issue con el enlace a la fuente oficial.
